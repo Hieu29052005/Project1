@@ -75,7 +75,7 @@ import os
 
 # --- 1. Load local data ---
 btc = load_local_bitcoin_data("btc.csv")
-print(f"✅ Dataset loaded: {btc.shape[0]} rows")
+print(f"Dataset loaded: {btc.shape[0]} rows")
 
 # --- 2. Preprocess data ---
 look_back = 60
@@ -139,16 +139,16 @@ save_dir = os.path.join("results", model_type)
 os.makedirs(save_dir, exist_ok=True)
 csv_path = os.path.join(save_dir, f"bitcoin_future_30days_{model_type}.csv")
 future_df.to_csv(csv_path, index=False)
-print(f"✅ Saved forecast data to {csv_path}")
+print(f"Saved forecast data to {csv_path}")
 
 plot_future_forecast(future_df, model_type)
 
 # --- 9. Summary ---
-print("\n📊 30-DAY FORECAST SUMMARY")
+print("\n30-DAY FORECAST SUMMARY")
 print(f"First Day: ${future_close[0]:,.2f}")
 print(f"Last Day:  ${future_close[-1]:,.2f}")
 print(f"Change:    ${future_close[-1] - future_close[0]:,.2f} ({(future_close[-1]/future_close[0]-1)*100:.2f}%)")
 print(f"Average:   ${np.mean(future_close):,.2f}")
 print(f"Volatility: ${np.std(future_close):,.2f}")
-print(f"Trend: {'BULLISH 📈' if future_close[-1] > future_close[0] else 'BEARISH 📉'}")
+print(f"Trend: {'BULLISH' if future_close[-1] > future_close[0] else 'BEARISH'}")
 '''

@@ -61,7 +61,7 @@ from tensorflow.keras.optimizers import AdamW
 
 
 # -----------------------------
-# ⚙️ Callback cấu hình
+# Callback cấu hình
 # -----------------------------
 def get_callbacks():
     early_stop = EarlyStopping(

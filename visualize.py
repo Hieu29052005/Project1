@@ -36,7 +36,7 @@ def plot_training(history, model_name="Model"):
     plt.tight_layout()
     save_path = os.path.join(save_dir, f"{model_name}_training_history.png")
     plt.savefig(save_path, dpi=300)
-    print(f"✅ Saved training history to {save_path}")
+    print(f"Saved training history to {save_path}")
     plt.close()
 
 def plot_predictions(y_test_true, pred_test, btc_index, model_name="Model"):
@@ -64,7 +64,7 @@ def plot_predictions(y_test_true, pred_test, btc_index, model_name="Model"):
 
     save_path = os.path.join(save_dir, f"{model_name}_predictions.png")
     plt.savefig(save_path, dpi=300)
-    print(f"✅ Saved prediction plot to {save_path}")
+    print(f"Saved prediction plot to {save_path}")
     plt.close()
 
 def plot_future_forecast(future_df, model_name="Model"):
@@ -73,7 +73,7 @@ def plot_future_forecast(future_df, model_name="Model"):
     # --- Line chart ---
     plt.figure(figsize=(12,6))
     plt.plot(future_df['Date'], future_df['Close'], marker='o', color='orange', label='Predicted Close')
-    plt.title(f"📈 Predicted Bitcoin Close Price (Next 30 Days - {model_name})")
+    plt.title(f"Predicted Bitcoin Close Price (Next 30 Days - {model_name})")
     plt.xlabel("Date")
     plt.ylabel("Price (USD)")
     plt.grid(True, linestyle='--', alpha=0.5)
@@ -82,7 +82,7 @@ def plot_future_forecast(future_df, model_name="Model"):
 
     save_path_line = os.path.join(save_dir, f"{model_name}_future_line.png")
     plt.savefig(save_path_line, dpi=300)
-    print(f"✅ Saved future line chart to {save_path_line}")
+    print(f"Saved future line chart to {save_path_line}")
     plt.close()
 
     # --- Candlestick chart ---
@@ -96,11 +96,11 @@ def plot_future_forecast(future_df, model_name="Model"):
         decreasing_line_color='red'
     )])
     fig.update_layout(
-        title=f"🕯️ Bitcoin 30-Day Price Forecast ({model_name})",
+        title=f"Bitcoin 30-Day Price Forecast ({model_name})",
         xaxis_title="Date", yaxis_title="Price (USD)",
         template="plotly_white", xaxis_rangeslider_visible=False
     )
 
     save_path_html = os.path.join(save_dir, f"{model_name}_future_candlestick.html")
     fig.write_html(save_path_html)
-    print(f"✅ Saved candlestick chart to {save_path_html}")
+    print(f"Saved candlestick chart to {save_path_html}")
